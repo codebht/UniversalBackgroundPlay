@@ -1,5 +1,3 @@
-
-                
 package com.codebht.backgroundplay
 
 import android.app.Activity
