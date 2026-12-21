@@ -7,7 +7,10 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 
 object MediaSessions {
-    fun activeControllers(context: Context): List<MediaController> {
+
+    private const val YOUTUBE_PACKAGE = "com.google.android.youtube"
+
+    fun youtubeControllers(context: Context): List<MediaController> {
         return try {
             val manager = context.getSystemService(
                 Context.MEDIA_SESSION_SERVICE
@@ -15,18 +18,19 @@ object MediaSessions {
 
             manager.getActiveSessions(
                 ComponentName(context, MediaAccessService::class.java)
-            )
+            ).filter {
+                it.packageName == YOUTUBE_PACKAGE
+            }
         } catch (e: Exception) {
             emptyList()
         }
     }
 
-    fun activeController(context: Context): MediaController? {
-        val controllers = activeControllers(context)
+    fun youtubeController(context: Context): MediaController? {
+        val controllers = youtubeControllers(context)
+
         return controllers.firstOrNull {
-            val state = it.playbackState?.state
-            state == PlaybackState.STATE_PLAYING ||
-                state == PlaybackState.STATE_BUFFERING
+            it.playbackState?.state == PlaybackState.STATE_PLAYING
         } ?: controllers.firstOrNull()
     }
 }
