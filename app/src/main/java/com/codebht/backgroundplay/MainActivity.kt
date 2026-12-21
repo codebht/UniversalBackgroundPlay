@@ -1,3 +1,5 @@
+
+                
 package com.codebht.backgroundplay
 
 import android.app.Activity
@@ -30,8 +32,13 @@ class MainActivity : Activity() {
             textSize = 24f
         })
 
-        statusText = TextView(this).apply { textSize = 16f }
-        titleText = TextView(this).apply { textSize = 18f }
+        statusText = TextView(this).apply {
+            textSize = 16f
+        }
+
+        titleText = TextView(this).apply {
+            textSize = 18f
+        }
 
         layout.addView(statusText)
         layout.addView(titleText)
@@ -44,35 +51,38 @@ class MainActivity : Activity() {
         }
 
         addButton("Enable Notification Access") {
-            startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            startActivity(
+                Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+            )
         }
 
-        addButton("Refresh Media") { refreshMedia() }
+        addButton("Refresh YouTube") {
+            refreshMedia()
+        }
 
         addButton("Play") {
-            MediaSessions.activeController(this)?.transportControls?.play()
+            MediaSessions.youtubeController(this)
+                ?.transportControls?.play()
             refreshMedia()
         }
 
         addButton("Pause") {
-            MediaSessions.activeController(this)?.transportControls?.pause()
+            MediaSessions.youtubeController(this)
+                ?.transportControls?.pause()
             refreshMedia()
         }
 
         addButton("Previous") {
-            MediaSessions.activeController(this)?.transportControls?.skipToPrevious()
+            MediaSessions.youtubeController(this)
+                ?.transportControls?.skipToPrevious()
             refreshMedia()
         }
 
         addButton("Next") {
-            MediaSessions.activeController(this)?.transportControls?.skipToNext()
+            MediaSessions.youtubeController(this)
+                ?.transportControls?.skipToNext()
             refreshMedia()
         }
-
-        layout.addView(TextView(this).apply {
-            text = "Add Background Play from Quick Settings > Edit tiles."
-            textSize = 14f
-        })
 
         setContentView(layout)
     }
@@ -83,7 +93,10 @@ class MainActivity : Activity() {
     }
 
     private fun refreshMedia() {
-        val component = ComponentName(this, MediaAccessService::class.java)
+        val component = ComponentName(
+            this,
+            MediaAccessService::class.java
+        )
 
         val enabled = getSystemService(NotificationManager::class.java)
             ?.isNotificationListenerAccessGranted(component) == true
@@ -94,10 +107,10 @@ class MainActivity : Activity() {
             "Notification access: Not enabled"
         }
 
-        val controller = MediaSessions.activeController(this)
+        val controller = MediaSessions.youtubeController(this)
 
         if (controller == null) {
-            titleText.text = "No active media session detected"
+            titleText.text = "No YouTube media session detected"
             return
         }
 
